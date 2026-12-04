@@ -2,14 +2,23 @@ name: Go PR CI
 
 on:
   pull_request:
+    # labeled/unlabeled so the label check runs again on a label change, not only on a push.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # Only push runs of a PR share a group, so a label event never cancels another run.
+  group: ci-${{ github.ref }}-${{ github.event.action == 'synchronize' && 'sync' || github.run_id }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  release-label:
+    name: release label
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: yama6a/gha/.github/actions/release-label@v2
+
   go:
     uses: yama6a/gha/.github/workflows/go-ci.yaml@v2

@@ -1,11 +1,13 @@
 name: Release
 
-# A merged PR is itself a push to main. Every merge is a release; the bump comes from the
-# release:major / release:minor labels on the PR, patch otherwise.
+# Tags a release on every merge to main that carries major, minor or patch. A Go library has
+# nothing to build: the Go module proxy serves the module at the tag.
 on:
   push:
     branches: [main]
 
+# Serialised so two runs cannot tag the same version. A cancelled run here loses nothing:
+# the next one recomputes the bump from every PR merged since the last release.
 concurrency:
   group: release
   cancel-in-progress: false
@@ -14,5 +16,7 @@ permissions:
   contents: write
 
 jobs:
-  go-release:
-    uses: yama6a/gha/.github/workflows/go-release.yaml@v2
+  release:
+    uses: yama6a/gha/.github/workflows/semver-release.yaml@v2
+    with:
+      tag-prefix: v

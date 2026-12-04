@@ -109,5 +109,6 @@ make test
 make clean  # remove the shared containers
 ```
 
-Every merge to main is a release. The version bump comes from the PR label: `release:major`,
-`release:minor`, else patch.
+Every PR carries exactly one of the labels `major`, `minor`, `patch` or `skip-release`. CI checks
+this. A merge to main tags a release when a PR merged since the last tag carries `major`, `minor` or
+`patch`. The strongest of those labels sets the bump. Renovate labels its PRs `patch`.

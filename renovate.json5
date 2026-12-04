@@ -1,12 +1,14 @@
 {
   // The shared presets carry the grouping, automerge and digest-pinning rules. Only what is
-  // specific to this repo lives below. Every automerged bump is a merge to main, which cuts a
-  // patch release through release.yaml.
+  // specific to this repo lives below.
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
     "github>yama6a/gha:default.json5",
     "github>yama6a/gha:go.json5",
   ],
+
+  // ci.yaml fails a PR without a release label. A dependency bump changes no API or behaviour.
+  labels: ["patch"],
 
   // No built-in manager reads a Go const, so the Postgres major the tests start would rot unnoticed.
   customManagers: [
