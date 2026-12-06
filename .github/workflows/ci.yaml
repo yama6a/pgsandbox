@@ -2,6 +2,7 @@ name: Go PR CI
 
 on:
   pull_request:
+    branches: [main]
     # labeled/unlabeled so the label check runs again on a label change, not only on a push.
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
